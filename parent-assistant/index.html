@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mono">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for Parent Assistant by HIE-YA. What we collect, how we use it, ads, minors under Israeli law, and how to request deletion.">
+  <title>Privacy Policy — Parent Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    // Apply saved theme + mode before paint to avoid flash-of-wrong-theme.
+    (function () {
+      var r = document.documentElement;
+      try {
+        r.setAttribute('data-theme', localStorage.getItem('pp-theme') || 'mono');
+        var m = localStorage.getItem('pp-mode');
+        if (!m) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        r.setAttribute('data-mode', m);
+      } catch (e) { r.setAttribute('data-mode', 'light'); }
+    })();
+  </script>
+
+  <style>
+    :root {
+      /* Neutrals — light (default) */
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --ink: #09090B;
+      --ink-strong: #18181B;
+      --ink-muted: #3F3F46;
+      --ink-soft: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+      --shadow-md: 0 10px 30px rgba(9, 9, 11, 0.10);
+
+      /* Theme accents (default: mono) */
+      --accent-base: #2563EB;
+      --accent2-base: #18181B;
+
+      /* Derived */
+      --accent: var(--accent-base);
+      --accent2: var(--accent2-base);
+      --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+      --accent2-soft: color-mix(in srgb, var(--accent2) 14%, var(--surface));
+      --accent-ring: color-mix(in srgb, var(--accent) 38%, transparent);
+
+      /* Positive callout */
+      --good: #15803D; --good-soft: #F0FDF4; --good-border: #BBF7D0;
+
+      --radius: 16px;
+      --maxw: 720px;
+    }
+
+    :root[data-theme="indigo"] { --accent-base: #4F46E5; --accent2-base: #F97316; }
+    :root[data-theme="orange"] { --accent-base: #F97316; --accent2-base: #2563EB; }
+    :root[data-theme="purple"] { --accent-base: #7C3AED; --accent2-base: #F43F5E; }
+    :root[data-theme="mono"]   { --accent-base: #2563EB; --accent2-base: #18181B; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-mode="light"]) {
+        --bg: #09090B; --surface: #18181B; --ink: #FAFAFA; --ink-strong: #FFFFFF;
+        --ink-muted: #D4D4D8; --ink-soft: #A1A1AA; --border: #27272A; --border-strong: #3F3F46;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.55);
+        --accent: color-mix(in srgb, var(--accent-base), white 22%);
+        --accent2: color-mix(in srgb, var(--accent2-base), white 18%);
+        --good: #4ADE80; --good-soft: #0F2417; --good-border: #166534;
+      }
+    }
+    :root[data-mode="dark"] {
+      --bg: #09090B; --surface: #18181B; --ink: #FAFAFA; --ink-strong: #FFFFFF;
+      --ink-muted: #D4D4D8; --ink-soft: #A1A1AA; --border: #27272A; --border-strong: #3F3F46;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.55);
+      --accent: color-mix(in srgb, var(--accent-base), white 22%);
+      --accent2: color-mix(in srgb, var(--accent2-base), white 18%);
+      --good: #4ADE80; --good-soft: #0F2417; --good-border: #166534;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; z-index: 100;
+      background: var(--accent); color: #fff;
+      padding: 10px 16px; border-radius: 8px;
+      font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* ---- Appearance dock ---- */
+    .theme-dock {
+      position: fixed; top: 16px; right: 16px; z-index: 50;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .swatches { display: flex; gap: 6px; }
+    .swatch {
+      width: 20px; height: 20px; padding: 0; border-radius: 50%;
+      border: 2px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .swatch:hover { transform: scale(1.15); }
+    .swatch[aria-pressed="true"] { border-color: var(--ink-strong); }
+    .swatch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+    .swatch.indigo { background: #4F46E5; }
+    .swatch.orange { background: #F97316; }
+    .swatch.purple { background: #7C3AED; }
+    .swatch.mono   { background: #2563EB; }
+    .dock-divider { width: 1px; height: 22px; background: var(--border); }
+    .mode-toggle {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-strong); cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    .mode-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+    .mode-toggle svg { width: 18px; height: 18px; }
+    .mode-toggle .moon { display: none; }
+    :root[data-mode="dark"] .mode-toggle .moon { display: block; }
+    :root[data-mode="dark"] .mode-toggle .sun { display: none; }
+    .lang-toggle {
+      font-family: "Fredoka", sans-serif; font-size: 0.78rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink-strong);
+      border-radius: 999px; padding: 6px 10px; cursor: pointer;
+    }
+    .lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    html[lang="he"] { direction: rtl; }
+    html[lang="he"] .theme-dock { right: auto; left: 16px; }
+    html[lang="he"] ul li { padding-left: 0; padding-right: 26px; }
+    html[lang="he"] ul li::before { left: auto; right: 4px; }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 64px 24px 64px; }
+
+    /* ---- Top nav ---- */
+    .topnav { margin-bottom: 36px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.92rem; font-weight: 500;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 7px 14px 7px 10px;
+      border: 1px solid var(--border); border-radius: 999px;
+      background: var(--surface);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .back-link svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .back-link:hover svg { transform: translateX(-2px); }
+    .back-link:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+
+    /* ---- Header ---- */
+    .doc-head { padding-bottom: 28px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.98rem; font-weight: 500; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .eyebrow svg { width: 20px; height: 20px; }
+    h1 {
+      font-family: "Fredoka", sans-serif; font-weight: 600;
+      font-size: clamp(2.1rem, 5.5vw, 2.8rem);
+      line-height: 1.08; letter-spacing: -0.5px;
+      color: var(--ink-strong); margin-bottom: 12px;
+    }
+    .updated {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.85rem; font-weight: 700; color: var(--ink-soft);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .updated svg { width: 14px; height: 14px; }
+
+    .intro { font-size: 1.1rem; color: var(--ink-muted); margin: 28px 0 8px; }
+
+    /* ---- Sections ---- */
+    section { margin-top: 36px; scroll-margin-top: 24px; }
+    h2 {
+      font-family: "Fredoka", sans-serif; font-weight: 500;
+      font-size: 1.5rem; letter-spacing: -0.2px;
+      color: var(--ink-strong); margin-bottom: 14px;
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    h2 .num {
+      font-family: "Fredoka", sans-serif; font-size: 0.82rem; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft);
+      border-radius: 8px; padding: 3px 10px; line-height: 1.4;
+      transform: translateY(-2px);
+    }
+
+    p { color: var(--ink-muted); margin-bottom: 12px; }
+    strong { color: var(--ink-strong); font-weight: 800; }
+
+    ul { list-style: none; display: grid; gap: 10px; margin: 4px 0; }
+    ul li { position: relative; padding-left: 26px; color: var(--ink-muted); }
+    ul li::before {
+      content: ""; position: absolute; left: 4px; top: 11px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    }
+
+    a {
+      color: var(--accent); text-decoration: none; font-weight: 700;
+      border-bottom: 1px solid transparent; transition: border-color 0.2s ease;
+    }
+    a:hover { border-bottom-color: currentColor; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+    /* ---- Positive callout ---- */
+    .highlight {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--good-soft); border: 1px solid var(--good-border);
+      padding: 14px 18px; margin: 18px 0; border-radius: var(--radius);
+      font-weight: 800; color: var(--good);
+    }
+    .highlight svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* ---- Contact box ---- */
+    .contact-box {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; margin-top: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-box .ci {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border-radius: 13px; background: var(--accent-soft); color: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-box .ci svg { width: 22px; height: 22px; }
+    .contact-box .cl { font-size: 0.8rem; color: var(--ink-soft); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-box .cv { font-size: 1.02rem; }
+
+    footer {
+      margin-top: 52px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem; color: var(--ink-soft); text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 56px 18px 48px; }
+      .theme-dock { top: 12px; right: 12px; }
+      .contact-box { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="theme-dock" role="group" aria-label="Appearance settings">
+    <div class="swatches" role="group" aria-label="Color theme">
+      <button type="button" class="swatch mono" data-theme="mono" title="Blue" aria-label="Blue theme"></button>
+      <button type="button" class="swatch purple" data-theme="purple" title="Purple" aria-label="Purple theme"></button>
+    </div>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">עברית</button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" class="mode-toggle" aria-label="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="wrap">
+
+    <nav class="topnav" aria-label="Breadcrumb">
+      <a class="back-link" href="../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 18l-6-6 6-6"></path>
+        </svg>
+        All Privacy Policies
+      </a>
+    </nav>
+
+    <header class="doc-head">
+      <span class="eyebrow" data-i18n="eyebrow">Parent Assistant</span>
+      <h1 data-i18n="title">Privacy Policy</h1>
+      <span class="updated" data-i18n="updated">Last updated: September 11, 2026</span>
+    </header>
+
+    <main id="main">
+      <p class="intro" data-i18n="intro">HIE-YA ("we", "us", "our") operates Parent Assistant (the website and any store app built from it). This page explains what we collect, how we use it, how ads work for mixed-age users in Israel, and how to contact us.</p>
+
+      <section>
+        <h2><span class="num">01</span> <span data-i18n="s1h">Information we collect</span></h2>
+        <ul>
+          <li data-i18n="s1a">Account data: email, first name, last name, password (hashed by Firebase Authentication) or Google Sign-In identifiers</li>
+          <li data-i18n="s1b">Family/school content you create: spaces, members, activities, calendars, reminders</li>
+          <li data-i18n="s1c">Age band (under 13 / 13–17 / 18+) — used only to choose age-appropriate ads and to avoid profiling minors</li>
+          <li data-i18n="s1d">Device and notification data: language preference, push tokens if you enable notifications</li>
+          <li data-i18n="s1e">Technical logs needed to run the service (for example request errors)</li>
+        </ul>
+        <div class="highlight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+          <span data-i18n="nosell">We do not sell your personal data.</span>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">02</span> <span data-i18n="s2h">How we use information</span></h2>
+        <ul>
+          <li data-i18n="s2a">Provide the service: log-in, spaces, calendars, reminders, and support</li>
+          <li data-i18n="s2b">Send push or email notifications you opted into</li>
+          <li data-i18n="s2c">Show ads: personalized ads only for users marked 18+; non-personalized / child or teen treatment for younger users</li>
+          <li data-i18n="s2d">Security, abuse prevention, and legal compliance (including Israel's Protection of Privacy Law, Amendment 13)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">03</span> <span data-i18n="s3h">Children and minors (Israel)</span></h2>
+        <p data-i18n="s3p">Parent Assistant is used by mixed audiences, including children under 13 together with parents. We show a one-time age screen. We do not use minors' data for behavioral ad profiling. Users under 13 receive child-directed (non-personalized) ads; users 13–17 receive teen-restricted ads. Parents/guardians should complete the age screen for accounts used by children. This policy is written for users in Israel; we are not targeting COPPA (US) or GDPR (EU) audiences, but Google ad tags still apply worldwide.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">04</span> <span data-i18n="s4h">Third-party services</span></h2>
+        <ul>
+          <li data-i18n="s4a">Firebase (Google) — authentication, Firestore database, Cloud Messaging</li>
+          <li data-i18n="s4b">AWS — API hosting (Lambda / API Gateway)</li>
+          <li data-i18n="s4c">Adsterra — website banner ads (web/PWA)</li>
+          <li data-i18n="s4d">Google AdMob — native ads in the store app (when published), with child/teen/adult treatment</li>
+          <li data-i18n="s4e">Google AdSense — only if/when the website is approved; not used inside the store app</li>
+        </ul>
+        <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">AWS Privacy</a></p>
+      </section>
+
+      <section>
+        <h2><span class="num">05</span> <span data-i18n="s5h">Cookies and ads on the website</span></h2>
+        <p data-i18n="s5p">The website may use cookies or similar technologies for login, language, and (on the web) third-party ad scripts. Native store-app ads use Google's mobile SDK, not website ad cookies.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">06</span> <span data-i18n="s6h">Storage, retention, deletion</span></h2>
+        <p data-i18n="s6p">Account and family data are stored in Firebase (Google Cloud) and processed by our API. Data is kept while the account exists. Email moshe.hatab.projects@gmail.com to review, correct, or delete your account. We aim to complete deletion within 30 days where technically feasible (backups may lag).</p>
+      </section>
+
+      <section>
+        <h2><span class="num">07</span> <span data-i18n="s7h">Changes</span></h2>
+        <p data-i18n="s7p">We may update this policy. The date at the top will change when we do.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">08</span> <span data-i18n="s8h">Contact</span></h2>
+        <p data-i18n="s8p">Questions about this policy:</p>
+        <div class="contact-box">
+          <span class="ci" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M22 7l-10 6L2 7"></path>
+            </svg>
+          </span>
+          <span>
+            <span class="cl">Email</span><br>
+            <a class="cv" href="mailto:moshe.hatab.projects@gmail.com">moshe.hatab.projects@gmail.com</a>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 HIE-YA. All rights reserved.</footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var r = document.documentElement;
+      var hadModeOverride = false;
+      try { hadModeOverride = !!localStorage.getItem('pp-mode'); } catch (e) {}
+
+      function setTheme(t) {
+        r.setAttribute('data-theme', t);
+        try { localStorage.setItem('pp-theme', t); } catch (e) {}
+        document.querySelectorAll('.swatch').forEach(function (s) {
+          s.setAttribute('aria-pressed', s.dataset.theme === t ? 'true' : 'false');
+        });
+      }
+
+      function currentMode() { return r.getAttribute('data-mode') === 'dark' ? 'dark' : 'light'; }
+
+      function syncModeLabel() {
+        var btn = document.querySelector('.mode-toggle');
+        if (btn) btn.setAttribute('aria-label', currentMode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      document.querySelectorAll('.swatch').forEach(function (s) {
+        s.setAttribute('aria-pressed', s.dataset.theme === (r.getAttribute('data-theme') || 'mono') ? 'true' : 'false');
+        s.addEventListener('click', function () { setTheme(s.dataset.theme); });
+      });
+      syncModeLabel();
+
+      document.querySelector('.mode-toggle').addEventListener('click', function () {
+        var next = currentMode() === 'dark' ? 'light' : 'dark';
+        r.setAttribute('data-mode', next);
+        hadModeOverride = true;
+        try { localStorage.setItem('pp-mode', next); } catch (e) {}
+        syncModeLabel();
+      });
+
+      if (!hadModeOverride && window.matchMedia) {
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+          if (hadModeOverride) return;
+          r.setAttribute('data-mode', e.matches ? 'dark' : 'light');
+          syncModeLabel();
+        });
+      }
+
+      var he = {
+        eyebrow: 'עוזר ההורים',
+        title: 'מדיניות פרטיות',
+        updated: 'עודכן לאחרונה: 11 בספטמבר 2026',
+        intro: 'HIE-YA ("אנחנו") מפעילה את עוזר ההורים (האתר וכל אפליקציית חנות שנבנית ממנו). דף זה מסביר מה אנו אוספים, איך משתמשים בזה, איך עובדות מודעות למשתמשים בגילאים מעורבים בישראל, ואיך ליצור קשר.',
+        s1h: 'מידע שאנו אוספים',
+        s1a: 'נתוני חשבון: אימייל, שם פרטי, שם משפחה, סיסמה (מוצפנת ב-Firebase) או מזהי Google Sign-In',
+        s1b: 'תוכן משפחתי/בית-ספרי שאתם יוצרים: מרחבים, חברים, פעילויות, לוחות שנה, תזכורות',
+        s1c: 'קטגוריית גיל (מתחת ל-13 / 13–17 / 18+) — רק לבחירת מודעות מתאימות ולהימנעות מפרופיל של קטינים',
+        s1d: 'נתוני מכשיר והתראות: שפה, אסימוני דחיפה אם הפעלתם התראות',
+        s1e: 'יומנים טכניים להפעלת השירות (למשל שגיאות)',
+        nosell: 'אנחנו לא מוכרים את המידע האישי שלכם.',
+        s2h: 'איך אנו משתמשים במידע',
+        s2a: 'אספקת השירות: התחברות, מרחבים, לוחות שנה, תזכורות ותמיכה',
+        s2b: 'שליחת התראות דחיפה או אימייל שהסכמתם לקבל',
+        s2c: 'מודעות: מותאמות אישית רק למשתמשים שסומנו 18+; מודעות לא מותאמות / טיפול לילד או לנער למשתמשים צעירים יותר',
+        s2d: 'אבטחה, מניעת שימוש לרעה וציות לחוק (כולל חוק הגנת הפרטיות, תיקון 13)',
+        s3h: 'ילדים וקטינים (ישראל)',
+        s3p: 'השירות משמש קהל מעורב, כולל ילדים מתחת ל-13 יחד עם הורים. מוצג מסך גיל חד-פעמי. איננו משתמשים בנתוני קטינים לפרופיל פרסומי התנהגותי. מתחת ל-13 — מודעות בהכוונת ילדים (לא מותאמות אישית); 13–17 — מגבלות לנערים. הורים/אפוטרופוסים צריכים למלא את מסך הגיל בחשבונות שילדים משתמשים בהם. המדיניות מיועדת למשתמשים בישראל; איננו מכוונים ל-COPPA (ארה״ב) או GDPR (אירופה), אך תגי מודעות של גוגל חלים בכל העולם.',
+        s4h: 'שירותי צד שלישי',
+        s4a: 'Firebase (גוגל) — אימות, Firestore, הודעות ענן',
+        s4b: 'AWS — אירוח ה-API',
+        s4c: 'Adsterra — באנרים באתר (ווב/PWA)',
+        s4d: 'Google AdMob — מודעות מקוריות באפליקציית החנות (כשתפורסם), עם טיפול ילד/נער/מבוגר',
+        s4e: 'Google AdSense — רק אם/כאשר האתר יאושר; לא בתוך אפליקציית החנות',
+        s5h: 'עוגיות ומודעות באתר',
+        s5p: 'האתר עשוי להשתמש בעוגיות להתחברות, שפה, ובאתר גם בסקריפטי מודעות. מודעות באפליקציית החנות משתמשות ב-SDK של גוגל, לא בעוגיות אתר.',
+        s6h: 'שמירה, תקופת החזקה ומחיקה',
+        s6p: 'נתוני חשבון ומשפחה נשמרים ב-Firebase ומעובדים ב-API שלנו. המידע נשמר כל עוד החשבון קיים. לסקירה, תיקון או מחיקה: moshe.hatab.projects@gmail.com. נשאף להשלים מחיקה תוך 30 יום כשאפשר טכנית.',
+        s7h: 'שינויים',
+        s7p: 'אנו עשויים לעדכן מדיניות זו. התאריך למעלה ישתנה בהתאם.',
+        s8h: 'יצירת קשר',
+        s8p: 'שאלות על מדיניות זו:'
+      };
+
+      function applyLang(lang) {
+        r.lang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (lang === 'he' && he[k]) el.textContent = he[k];
+        });
+        var btn = document.getElementById('lang-toggle');
+        if (btn) btn.textContent = lang === 'he' ? 'English' : 'עברית';
+        try { localStorage.setItem('pp-lang', lang); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('pp-lang'); } catch (e) {}
+      var startLang = saved || ((navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en');
+      if (startLang === 'he') applyLang('he');
+      var langBtn = document.getElementById('lang-toggle');
+      if (langBtn) langBtn.addEventListener('click', function () {
+        applyLang(document.documentElement.lang === 'he' ? 'en' : 'he');
+      });
+    })();
+  </script>
+
+</body>
+</html>
