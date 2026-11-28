@@ -300,7 +300,7 @@
     <header class="doc-head">
       <span class="eyebrow" data-i18n="eyebrow">Parent &amp; Family Assistant</span>
       <h1 data-i18n="title">Privacy Policy</h1>
-      <span class="updated" data-i18n="updated">Last updated: October 10, 2026</span>
+      <span class="updated" data-i18n="updated">Last updated: October 27, 2026</span>
     </header>
 
     <main id="main">
@@ -314,6 +314,8 @@
           <li data-i18n="s1c">Age band (under 13 / 13–17 / 18+) — used only to choose age-appropriate ads and to avoid profiling minors</li>
           <li data-i18n="s1d">Device and notification data: language preference, push tokens if you enable notifications</li>
           <li data-i18n="s1e">Technical logs needed to run the service (for example request errors)</li>
+          <li data-i18n="s1f">Holiday list preferences for Israel and the United States, when you turn a list on or off. If you use the app in Hebrew and have never chosen, Israel holidays are turned on once. Public holiday names shown on the calendar come from public lists and are not saved to your account.</li>
+          <li data-i18n="s1g">On the Android app, with your permission, calendar names and events on the phone so you can choose what to copy. Only the events you check are saved into a space (title, date, description, and location). The app does not keep reading the phone calendar after that copy, and it does not write events back to the phone. The website and the installed browser app do not read the phone calendar.</li>
         </ul>
         <div class="highlight">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
@@ -328,6 +330,7 @@
           <li data-i18n="s2b">Send push or email notifications you opted into</li>
           <li data-i18n="s2c">Show ads: personalized ads only for users marked 18+; non-personalized / child or teen treatment for younger users</li>
           <li data-i18n="s2d">Security, abuse prevention, and legal compliance (including Israel's Protection of Privacy Law, Amendment 13)</li>
+          <li data-i18n="s2e">Show the public holiday lists you turn on, and keep the phone events you choose to copy, including reminders for those copies</li>
         </ul>
       </section>
 
@@ -344,6 +347,7 @@
           <li data-i18n="s4c">Google AdSense — website ads only after the site is approved and age/privacy safeguards are enabled</li>
           <li data-i18n="s4d">Google AdMob — native ads in the store app, with child/teen/adult treatment</li>
           <li data-i18n="s4e">Google advertising services may process device and advertising identifiers, IP addresses, browser information, and interactions needed to deliver, measure, secure, and limit ads</li>
+          <li data-i18n="s4f">Google public holiday calendars — our servers read the public Israel and United States holiday lists in order to display them. We do not send your account or your phone calendar to Google for this</li>
         </ul>
         <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from partner sites and apps</a> · <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">AWS Privacy</a></p>
       </section>
@@ -355,7 +359,7 @@
 
       <section>
         <h2><span class="num">06</span> <span data-i18n="s6h">Storage, retention, deletion</span></h2>
-        <p data-i18n="s6p">Account and family data are stored in Firebase (Google Cloud) and processed by our API. Data is kept while the account exists. You can delete your account yourself at any time: open your profile, choose "Delete account", and type DELETE to confirm. This immediately removes your profile and sign-in credentials and takes you out of every space you belong to; activities you created inside a space remain with that space. You can also email moshe.hatab.projects@gmail.com to review, correct, or delete your account. We aim to complete deletion within 30 days where technically feasible (backups may lag).</p>
+        <p data-i18n="s6p">Account and family data are stored in Firebase (Google Cloud) and processed by our API. Data is kept while the account exists. You can delete your account yourself at any time: open your profile, choose "Delete account", and type DELETE to confirm. This immediately removes your profile and sign-in credentials and takes you out of every space you belong to; activities you created inside a space remain with that space. A phone-calendar copy is one of those activities. It is not updated if you later change or delete the event on the phone. You can also email moshe.hatab.projects@gmail.com to review, correct, or delete your account. We aim to complete deletion within 30 days where technically feasible (backups may lag).</p>
       </section>
 
       <section>
@@ -431,7 +435,7 @@
       var he = {
         eyebrow: 'העוזר להורים ולמשפחה',
         title: 'מדיניות פרטיות',
-        updated: 'עודכן לאחרונה: 10 באוקטובר 2026',
+        updated: 'עודכן לאחרונה: 27 באוקטובר 2026',
         intro: 'HIE-YA ("אנחנו") מפעילה את העוזר להורים ולמשפחה (האתר וכל אפליקציית חנות שנבנית ממנו). דף זה מסביר מה אנו אוספים, איך משתמשים בזה, איך עובדות מודעות למשתמשים בגילאים מעורבים בישראל, ואיך ליצור קשר.',
         s1h: 'מידע שאנו אוספים',
         s1a: 'נתוני חשבון: אימייל, שם פרטי, שם משפחה, סיסמה (מוצפנת ב-Firebase) או מזהי Google Sign-In',
@@ -439,12 +443,15 @@
         s1c: 'קטגוריית גיל (מתחת ל-13 / 13–17 / 18+) — רק לבחירת מודעות מתאימות ולהימנעות מפרופיל של קטינים',
         s1d: 'נתוני מכשיר והתראות: שפה, אסימוני דחיפה אם הפעלתם התראות',
         s1e: 'יומנים טכניים להפעלת השירות (למשל שגיאות)',
+        s1f: 'העדפות רשימות חגים לישראל ולארצות הברית, כשאתם מפעילים או מכבים רשימה. אם אתם משתמשים באפליקציה בעברית ועדיין לא בחרתם, חגי ישראל מופעלים פעם אחת. שמות חגים ציבוריים שמוצגים בלוח מגיעים מרשימות ציבוריות ואינם נשמרים בחשבון.',
+        s1g: 'באפליקציית אנדרואיד, בהרשאתכם, שמות יומנים ואירועים בטלפון כדי שתוכלו לבחור מה להעתיק. רק האירועים שסימנתם נשמרים במרחב (כותרת, תאריך, תיאור ומיקום). האפליקציה לא ממשיכה לקרוא את יומן הטלפון אחרי ההעתקה, ואינה כותבת אירועים בחזרה לטלפון. האתר והאפליקציה בדפדפן אינם קוראים את יומן הטלפון.',
         nosell: 'אנחנו לא מוכרים את המידע האישי שלכם.',
         s2h: 'איך אנו משתמשים במידע',
         s2a: 'אספקת השירות: התחברות, מרחבים, לוחות שנה, תזכורות ותמיכה',
         s2b: 'שליחת התראות דחיפה או אימייל שהסכמתם לקבל',
         s2c: 'מודעות: מותאמות אישית רק למשתמשים שסומנו 18+; מודעות לא מותאמות / טיפול לילד או לנער למשתמשים צעירים יותר',
         s2d: 'אבטחה, מניעת שימוש לרעה וציות לחוק (כולל חוק הגנת הפרטיות, תיקון 13)',
+        s2e: 'הצגת רשימות החגים הציבוריים שהפעלתם, ושמירת אירועי הטלפון שבחרתם להעתיק, כולל תזכורות לעותקים האלה',
         s3h: 'ילדים וקטינים (ישראל)',
         s3p: 'השירות משמש קהל מעורב, כולל ילדים מתחת ל-13 יחד עם הורים. מוצג מסך גיל חד-פעמי. איננו משתמשים בנתוני קטינים לפרופיל פרסומי התנהגותי. מתחת ל-13 — מודעות בהכוונת ילדים (לא מותאמות אישית); 13–17 — מגבלות לנערים. הורים/אפוטרופוסים צריכים למלא את מסך הגיל בחשבונות שילדים משתמשים בהם. המדיניות מיועדת למשתמשים בישראל; איננו מכוונים ל-COPPA (ארה״ב) או GDPR (אירופה), אך תגי מודעות של גוגל חלים בכל העולם.',
         s4h: 'שירותי צד שלישי',
@@ -453,10 +460,11 @@
         s4c: 'Google AdSense — מודעות באתר רק לאחר אישור האתר והפעלת אמצעי הגנה לגיל ולפרטיות',
         s4d: 'Google AdMob — מודעות באפליקציית החנות, עם טיפול ילד/נער/מבוגר',
         s4e: 'שירותי הפרסום של Google עשויים לעבד מזהי מכשיר ופרסום, כתובות IP, פרטי דפדפן ואינטראקציות הדרושים להצגה, מדידה, אבטחה והגבלת מודעות',
+        s4f: 'לוחות חגים ציבוריים של Google — השרתים שלנו קוראים את רשימות החגים הציבוריות של ישראל וארצות הברית כדי להציג אותן. איננו שולחים את החשבון שלכם או את יומן הטלפון ל-Google לצורך זה',
         s5h: 'עוגיות ומודעות באתר',
         s5p: 'האתר משתמש באחסון הכרחי להתחברות ולשפה. אם פרסום באתר מופעל, Google והשותפים שלה עשויים להציב ולקרוא עוגיות בדפדפן, להשתמש במשואות אינטרנט ולעבד כתובת IP או מזהים אחרים כדי להציג, להגביל, לאבטח ולמדוד מודעות. כאשר החוק דורש הסכמה, אחסון פרסומי אינו מופעל לפני קבלת ההסכמה. מודעות באפליקציית החנות משתמשות ב-SDK של Google ולא בעוגיות אתר.',
         s6h: 'שמירה, תקופת החזקה ומחיקה',
-        s6p: 'נתוני חשבון ומשפחה נשמרים ב-Firebase ומעובדים ב-API שלנו. המידע נשמר כל עוד החשבון קיים. ניתן למחוק את החשבון בעצמך בכל עת: בפרופיל שלך בחר "מחיקת חשבון" והקלד DELETE לאישור. הפעולה מוחקת מיידית את הפרופיל ופרטי ההתחברות ומסירה אותך מכל המרחבים; פעילויות שיצרת במרחב יישארו במרחב. אפשר גם לפנות לסקירה, תיקון או מחיקה: moshe.hatab.projects@gmail.com. נשאף להשלים מחיקה תוך 30 יום כשאפשר טכנית.',
+        s6p: 'נתוני חשבון ומשפחה נשמרים ב-Firebase ומעובדים ב-API שלנו. המידע נשמר כל עוד החשבון קיים. ניתן למחוק את החשבון בעצמך בכל עת: בפרופיל שלך בחר "מחיקת חשבון" והקלד DELETE לאישור. הפעולה מוחקת מיידית את הפרופיל ופרטי ההתחברות ומסירה אותך מכל המרחבים; פעילויות שיצרת במרחב יישארו במרחב. עותק מיומן הטלפון הוא פעילות כזו. הוא אינו מתעדכן אם תשנו או תמחקו את האירוע בטלפון מאוחר יותר. אפשר גם לפנות לסקירה, תיקון או מחיקה: moshe.hatab.projects@gmail.com. נשאף להשלים מחיקה תוך 30 יום כשאפשר טכנית.',
         s7h: 'שינויים',
         s7p: 'אנו עשויים לעדכן מדיניות זו. התאריך למעלה ישתנה בהתאם.',
         s8h: 'יצירת קשר',
