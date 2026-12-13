@@ -299,7 +299,7 @@
           <rect x="3" y="4" width="18" height="18" rx="2"></rect>
           <path d="M16 2v4M8 2v4M3 10h18"></path>
         </svg>
-        Last updated: February 15, 2026
+        Last updated: November 29, 2026
       </span>
     </header>
 
@@ -311,7 +311,7 @@
         <ul>
           <li>Device identifier (Google Play Games ID or anonymous device ID)</li>
           <li>Gameplay data: key clicks, play time, session count, level, XP, coins, unlocked items</li>
-          <li>Age category (13+ or under 13) — used solely for COPPA-compliant ad targeting</li>
+          <li>Age category (13+ or under 13) — used solely for COPPA-compliant ad targeting. On Android, the App may read an age range from Google Play Age Signals to set that ad treatment; if Play does not share a range, the in-app age gate still applies</li>
           <li>No personal information (name, email, phone) is collected</li>
         </ul>
         <div class="highlight">
@@ -334,7 +334,7 @@
 
       <section>
         <h2><span class="num">03</span> Children's Privacy (COPPA)</h2>
-        <p>The App includes an age gate. Users who indicate they are under 13 receive only contextual, non-personalized ads. We do not knowingly collect personal information from children under 13. No behavioral tracking is performed for child users.</p>
+        <p>The App includes an age gate. On Android, Google Play Age Signals may supply the age range instead of that gate. Users who are under 13 (from Play or from the gate) receive only contextual, non-personalized ads. We do not knowingly collect personal information from children under 13. No behavioral tracking is performed for child users.</p>
       </section>
 
       <section>
@@ -343,6 +343,7 @@
         <ul>
           <li><strong>Google AdMob</strong> — serves banner, interstitial, and rewarded ads (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>)</li>
           <li><strong>Google Play Games Services</strong> — anonymous sign-in for leaderboards and cloud save (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>)</li>
+          <li><strong>Google Play Age Signals</strong> — optional age range from Play, used only to choose age-appropriate ads (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>)</li>
           <li><strong>Amazon Web Services (AWS)</strong> — stores gameplay data via DynamoDB, Lambda, and API Gateway (<a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a>)</li>
         </ul>
       </section>
