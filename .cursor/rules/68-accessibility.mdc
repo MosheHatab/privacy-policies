@@ -1,0 +1,15 @@
+---
+description: Accessibility for the static legal pages.
+globs: ["**/*.html", "**/*.css"]
+alwaysApply: false
+---
+# Accessibility
+
+_Adapted from the lobby-admin-portal / lobby-app rule set (2026-12-21)._
+
+- Every page sets `lang` on `<html>`, and Hebrew pages also `dir="rtl"`.
+- One `h1`, headings in order, real lists and tables: the pages are read by screen readers and by
+  store reviewers.
+- Link text says where it goes (no bare "click here"); external links are recognisable.
+- Contrast at least 4.5:1; text resizes to 200% without loss; the pages work without JavaScript.
+- Keep the pages readable on a phone (Play Store and in-app links open them on mobile).
